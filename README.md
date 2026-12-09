@@ -104,10 +104,6 @@ Me integré a un sistema institucional heredado (8 meses de desarrollo previo) p
   <img src="https://streak-stats.demolab.com?user=MonkyFlip&theme=tokyonight&hide_border=true&locale=es&date_format=j%20M%5B%20Y%5D" alt="Racha de contribuciones" />
 </p>
 
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=MonkyFlip&theme=tokyo-night&hide_border=true&area=true&custom_title=Actividad%20de%20contribuciones" width="100%" alt="Gráfica de actividad" />
-</p>
-
 ---
 
 ## 🐍 Mi actividad, devorada por una serpiente
