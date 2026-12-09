@@ -56,6 +56,36 @@ Plataforma para la gestión de gimnasios y centros deportivos, con 5 roles: Prop
 > ⚡ **Resultado:** reduje el tiempo de carga del dashboard de **6 s a 2.5 s** con índices compuestos y agregaciones en MongoDB.
 > 🔐 **CI/CD:** pruebas automatizadas, análisis de calidad, escaneo de secretos y despliegue a producción con aprobación manual.
 
+<details>
+<summary><b>🏗️ Ver arquitectura</b></summary>
+<br/>
+
+```mermaid
+flowchart LR
+    subgraph Clientes
+        W["🌐 Web<br/>React"]
+        M["📱 App móvil<br/>React Native + TS"]
+    end
+
+    subgraph VPS["🐧 VPS Linux · Docker"]
+        API["⚙️ API REST<br/>Python / Flask<br/>multi-tenant"]
+        PG[("🐘 PostgreSQL<br/>entidades relacionales")]
+        MG[("🍃 MongoDB<br/>métricas y progreso")]
+    end
+
+    subgraph CI["🔁 GitHub Actions"]
+        T["Pruebas + calidad<br/>+ escaneo de secretos"]
+        D["Deploy con<br/>aprobación manual"]
+    end
+
+    W --> API
+    M --> API
+    API --> PG
+    API --> MG
+    T --> D --> VPS
+```
+</details>
+
 🔗 [Organización GymPro](https://github.com/PantechGympro)
 
 ---
@@ -98,10 +128,34 @@ Me integré a un sistema institucional heredado (8 meses de desarrollo previo) p
 
 ---
 
+## 📜 Certificaciones
+
+<p align="center">
+  <img src="https://img.shields.io/badge/NDG-Linux%20Essentials-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
+  <img src="https://img.shields.io/badge/Cisco-CCNA%3A%20Switching%2C%20Routing%20%26%20Wireless-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white" />
+</p>
+
+---
+
 ## 📊 Estadísticas
 
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=MonkyFlip&theme=tokyonight&hide_border=true&locale=es&date_format=j%20M%5B%20Y%5D" alt="Racha de contribuciones" />
+</p>
+
+<!-- Tarjetas generadas por .github/workflows/summary-cards.yml -->
+<p align="center">
+  <img src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" width="49%" />
+  <img src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" width="49%" />
+</p>
+<p align="center">
+  <img src="./profile-summary-card-output/tokyonight/3-stats.svg" width="49%" />
+  <img src="./profile-summary-card-output/tokyonight/4-productive-time.svg" width="49%" />
+</p>
+
+<!-- Gráfica 3D generada por .github/workflows/profile-3d.yml -->
+<p align="center">
+  <img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="Contribuciones en 3D" />
 </p>
 
 ---
