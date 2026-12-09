@@ -1,0 +1,25 @@
+# Genera tarjetas de estadísticas (lenguajes, commits, horario productivo) en profile-summary-card-output/
+# Ruta en el repo de perfil: .github/workflows/summary-cards.yml
+name: Generar tarjetas de estadísticas
+
+on:
+  schedule:
+    - cron: "30 7 * * *"  # 30 min después del 3D para que no choquen los push
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # La acción hace su propio commit en la rama indicada
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          BRANCH_NAME: main
+          UTC_OFFSET: -6  # Hora de CDMX para la tarjeta de horario productivo
