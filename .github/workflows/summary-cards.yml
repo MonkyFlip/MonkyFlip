@@ -15,7 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # La acción hace su propio commit en la rama indicada
+      # Clona el repo: sin esto no hay carpeta .git y el "git add" falla con código 128
+      - uses: actions/checkout@v4
+
+      # La acción genera los SVG y hace su propio commit en la rama indicada
       - uses: vn7n24fzkq/github-profile-summary-cards@release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
